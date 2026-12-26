@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bezditna Mariia — Фотограф</title>
+  <meta name="description" content="Портрети, бренди та живі історії з увагою до світла і деталей.">
+  <meta property="og:title" content="Bezditna Mariia — Фотограф">
+  <meta property="og:description" content="Портрети, бренди та живі історії з увагою до світла і деталей.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="preloader" aria-hidden="true">
+    <div class="cam-wrap">
+      <svg class="cam-svg" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Flash hot-shoe / top housing -->
+        <path d="M40 20L46 10H74L80 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Shutter button -->
+        <rect x="24" y="15" width="10" height="5" rx="1.5" fill="currentColor" class="cam-shutter"/>
+        <!-- Camera body -->
+        <rect x="10" y="20" width="100" height="66" rx="10" stroke="currentColor" stroke-width="2.5"/>
+        <!-- Viewfinder / flash window -->
+        <rect x="82" y="29" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2" class="cam-flash-box"/>
+        <!-- Outer lens ring -->
+        <circle cx="56" cy="53" r="21" stroke="currentColor" stroke-width="2.5"/>
+        <!-- Inner lens ring -->
+        <circle cx="56" cy="53" r="12" stroke="currentColor" stroke-width="2" class="cam-lens-inner"/>
+        <!-- Lens glint -->
+        <circle cx="51" cy="48" r="2.5" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="flash-burst"></div>
+  </div>
+
+  <header id="navbar">
+    <a href="#hero" class="brand" aria-label="Bezditna Mariia — На головну">
+      <svg class="brand-logo" viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <text x="6" y="18" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600">B</text>
+        <line x1="12" y1="29" x2="28" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <text x="19" y="34" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600">M</text>
+      </svg>
+      <span class="brand-name">Bezditna<br>Mariia</span>
+    </a>
+    <nav aria-label="Головна навігація" class="desktop-nav">
+      <a href="#res" class="b nav-res">Портфоліо</a>
+      <a href="#case1" class="b nav-case">Послуги</a>
+      <a href="#audit" class="b nav-contact">Контакти</a>
+    </nav>
+    <button
+      type="button"
+      class="burger-btn"
+      id="burger-btn"
+      aria-label="Відкрити меню"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="burger-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line class="line-top" x1="3" y1="7" x2="21" y2="7" />
+        <line class="line-mid" x1="3" y1="12" x2="21" y2="12" />
+        <line class="line-bot" x1="3" y1="17" x2="21" y2="17" />
+      </svg>
+    </button>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav aria-label="Мобільна навігація">
+      <a href="#res" class="b">Портфоліо</a>
+      <a href="#case1" class="b">Послуги</a>
+      <a href="#audit" class="b">Контакти</a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="hero">
+      <img
+        id="face"
+        class="bg"
+        src="img/hero.jpg"
+        alt="Bezditna Mariia, фотограф: портрет з камерою у студії"
+        decoding="async"
+        fetchpriority="high"
+      >
+
+      <div class="t">
+        <h1 class="rv">
+          <span class="l"><span class="txt">Знімаю кадри,</span><i aria-hidden="true"></i></span>
+          <span class="l"><span class="txt">які хочеться</span><i aria-hidden="true"></i></span>
+          <span class="l"><span class="txt">прожити знову</span><i aria-hidden="true"></i></span>
+        </h1>
+
+        <div class="sub">
+          <p>Портрети, бренди та живі історії з увагою до світла і деталей</p>
+        </div>
+
+        <a
+          class="cta tg"
+          href="#audit"
+        >Забронювати зйомку</a>
+      </div>
+    </section>
+
+    <section id="res" aria-label="Портфоліо">
+      <div class="work-sticky">
+        <div class="work-canvas" id="work-canvas">
+          <div class="work-field">
+
+            <div class="polaroid-slot" style="left: 16%; top: 14%; --w: 18vw; --tilt: -4.2deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80" alt="Портретна зйомка" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Editorial Portrait</span>
+                  <span class="cap-meta">KYIV, 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 34%; top: 12%; --w: 19vw; --tilt: 2.8deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Студійна серія" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Studio Light</span>
+                  <span class="cap-meta">LVIV, 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 62%; top: 15%; --w: 24vw; --tilt: -3.5deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Фешн-зйомка" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Soft Shadows</span>
+                  <span class="cap-meta">KYIV, 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 86%; top: 18%; --w: 20vw; --tilt: 4.5deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=80" alt="Бренд-кампейн" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Brand Campaign</span>
+                  <span class="cap-meta">WARSAW, 2025</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 18%; top: 47%; --w: 17vw; --tilt: -3.8deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Чоловічий портрет" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Monochrome</span>
+                  <span class="cap-meta">KYIV, 2025</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 42%; top: 48%; --w: 26vw; --tilt: 2.15deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80" alt="Головна серія" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Golden Hour</span>
+                  <span class="cap-meta">ODESA, 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 72%; top: 46%; --w: 18vw; --tilt: -4.8deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Природне світло" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Natural Form</span>
+                  <span class="cap-meta">KYIV, 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 92%; top: 52%; --w: 18vw; --tilt: 3.6deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Лукбук" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Autumn Lookbook</span>
+                  <span class="cap-meta">MILAN, 2025</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 15%; top: 82%; --w: 24vw; --tilt: 4.9deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=80" alt="Бекстейдж" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Behind the Lens</span>
+                  <span class="cap-meta">KYIV, 2025</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="polaroid-slot" style="left: 41%; top: 84%; --w: 19vw; --tilt: -2.9deg;">
+              <figure class="polaroid-paper">
+                <div class="polaroid-photo">
+                  <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=80" alt="Крупний план" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="cap-title">Close-Up Study</span>
+                  <span class="cap-meta">LVIV, 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="case1" aria-label="Послуги">
+      <div class="svc-wrap">
+        <div class="svc-copy">
+          <h2>Послуги</h2>
+          <span class="svc-line" aria-hidden="true"></span>
+          <p>Професійна фотозйомка<br>для ваших особливих моментів</p>
+        </div>
+
+        <div class="svc-cards" id="svc-cards">
+          <figure class="svc-card svc-1" style="--svc-tilt: -7deg; --svc-delay: 0.05s;">
+            <div class="svc-photo">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=700&q=80" alt="Портретна зйомка" loading="lazy">
+            </div>
+            <figcaption>Портретна зйомка</figcaption>
+          </figure>
+
+          <figure class="svc-card svc-2" style="--svc-tilt: 6deg; --svc-delay: 0.18s;">
+            <div class="svc-photo">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" alt="Вулична фотозйомка" loading="lazy">
+            </div>
+            <figcaption>Вулична фотозйомка</figcaption>
+          </figure>
+
+          <figure class="svc-card svc-3" style="--svc-tilt: 7deg; --svc-delay: 0.31s;">
+            <div class="svc-photo">
+              <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80" alt="Фотосесія Love Story" loading="lazy">
+            </div>
+            <figcaption>Фотосесія Love Story</figcaption>
+          </figure>
+
+          <figure class="svc-card svc-4" style="--svc-tilt: -6deg; --svc-delay: 0.44s;">
+            <div class="svc-photo">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80" alt="Фешн зйомка" loading="lazy">
+            </div>
+            <figcaption>Фешн зйомка</figcaption>
+          </figure>
+
+          <figure class="svc-card svc-5" style="--svc-tilt: 8deg; --svc-delay: 0.57s;">
+            <div class="svc-photo">
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Предметна зйомка" loading="lazy">
+            </div>
+            <figcaption>Предметна зйомка</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" aria-label="Контакти">
+      <div class="contact-media">
+        <img src="img/contact.jpg" alt="Bezditna Mariia з камерою" loading="lazy">
+      </div>
+
+      <div class="contact-panel">
+        <div class="contact-inner">
+          <h2 class="contact-title"><span>Контакти</span></h2>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <label class="field" style="--f-delay: 0.14s;">
+                <span class="field-label">Ім'я</span>
+                <input type="text" name="firstName" placeholder="Ваше ім'я" autocomplete="given-name" required>
+              </label>
+
+              <label class="field" style="--f-delay: 0.2s;">
+                <span class="field-label">Прізвище</span>
+                <input type="text" name="lastName" placeholder="Ваше прізвище" autocomplete="family-name">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field" style="--f-delay: 0.26s;">
+                <span class="field-label">Email</span>
+                <input type="email" name="email" placeholder="example@mail.com" autocomplete="email" required>
+              </label>
+
+              <label class="field" style="--f-delay: 0.32s;">
+                <span class="field-label">Телефон</span>
+                <input type="tel" name="phone" placeholder="+380..." autocomplete="tel">
+              </label>
+            </div>
+
+            <div class="form-row form-row-full">
+              <label class="field" style="--f-delay: 0.38s;">
+                <span class="field-label">Повідомлення</span>
+                <textarea name="message" rows="2" placeholder="Розкажіть про вашу ідею або бажану дату зйомки" required></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions" style="--f-delay: 0.44s;">
+              <button type="submit" class="send-btn">
+                <span>Відправити</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </button>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
