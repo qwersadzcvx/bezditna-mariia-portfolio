@@ -375,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       if (!contactForm.checkValidity()) {
         formStatus.classList.add("is-error");
-        formStatus.textContent = "Будь ласка, заповніть ім'я, email та повідомлення.";
+        formStatus.textContent = "Будь ласка, заповніть ім'я, Telegram та повідомлення.";
         contactForm.reportValidity();
         return;
       }
