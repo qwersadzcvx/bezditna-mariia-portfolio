@@ -765,10 +765,10 @@ header nav a:focus-visible,
 #case1 {
   position: relative;
   z-index: 10;
-  min-height: 100svh;
+  min-height: 108svh;
   display: flex;
   align-items: center;
-  padding: clamp(64px, 6vw, 100px) var(--p);
+  padding: clamp(72px, 7vw, 120px) var(--p);
   background:
     radial-gradient(65% 80% at 80% 45%, rgba(68, 62, 56, 0.42) 0%, rgba(18, 17, 16, 0) 70%),
     radial-gradient(45% 60% at 15% 20%, rgba(42, 39, 36, 0.5) 0%, rgba(18, 17, 16, 0) 65%),
@@ -779,16 +779,16 @@ header nav a:focus-visible,
 
 .svc-wrap {
   width: 100%;
-  max-width: 1380px;
+  max-width: 1580px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(260px, 0.85fr) minmax(420px, 1.35fr);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(460px, 1.4fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
 
 .svc-copy h2 {
-  font-size: clamp(46px, 6.2vw, 92px);
+  font-size: clamp(52px, 6.8vw, 108px);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -803,9 +803,9 @@ header nav a:focus-visible,
 .svc-line {
   display: block;
   width: 100%;
-  max-width: 340px;
+  max-width: 400px;
   height: 1px;
-  margin: 24px 0 22px;
+  margin: 26px 0 24px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06));
   transform-origin: left center;
   transform: scaleX(0);
@@ -813,7 +813,7 @@ header nav a:focus-visible,
 }
 
 .svc-copy p {
-  font-size: clamp(16px, 1.35vw, 21px);
+  font-size: clamp(18px, 1.45vw, 24px);
   font-weight: 300;
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.72);
@@ -838,14 +838,14 @@ header nav a:focus-visible,
 .svc-cards {
   position: relative;
   width: 100%;
-  height: clamp(460px, 46vw, 620px);
+  height: clamp(500px, 48vw, 720px);
 }
 
 .svc-card {
   position: absolute;
-  width: clamp(165px, 17vw, 240px);
+  width: clamp(185px, 18.5vw, 290px);
   aspect-ratio: 1 / 1.185;
-  padding: 12px 12px 42px;
+  padding: 14px 14px 48px;
   background-color: #f4f1ea;
   background-image: linear-gradient(160deg, #faf8f3 0%, #ede9e0 100%);
   box-shadow: 0 22px 45px -16px rgba(0, 0, 0, 0.65);
@@ -931,12 +931,12 @@ header nav a:focus-visible,
 
 .svc-card figcaption {
   position: absolute;
-  inset-inline: 12px;
+  inset-inline: 14px;
   bottom: 0;
-  height: 42px;
+  height: 48px;
   display: flex;
   align-items: center;
-  font-size: clamp(12px, 1.05vw, 15px);
+  font-size: clamp(13px, 1.1vw, 17px);
   font-weight: 400;
   letter-spacing: -0.01em;
   color: #1f1e1c;
