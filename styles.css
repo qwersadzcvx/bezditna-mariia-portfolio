@@ -17,6 +17,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--k);
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -29,6 +30,7 @@ body {
   color: var(--k);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body.is-loading {
@@ -571,17 +573,17 @@ header nav a:focus-visible,
   padding-bottom: 24%;
   background-color: #fbfaf7;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
     radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0) 60%),
     linear-gradient(160deg, #fdfcf9 0%, #f6f4ee 100%);
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.25);
   transform: rotate(var(--tilt, 0deg)) scale(1);
   transform-origin: center center;
   transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .polaroid-slot:hover .polaroid-paper,
@@ -657,9 +659,16 @@ header nav a:focus-visible,
 }
 
 /* ================= MOBILE (<= 899px) ================= */
+/* Avoid mix-blend-mode compositing glitches on iOS/mobile touch devices */
 @media (max-width: 899px) {
   header {
-    transition: opacity 0.25s var(--ease-out), visibility 0.25s var(--ease-out);
+    mix-blend-mode: normal;
+    color: var(--w);
+    transition: color 0.22s var(--ease-out), opacity 0.25s var(--ease-out), visibility 0.25s var(--ease-out);
+  }
+
+  header.is-dark-text {
+    color: #121110;
   }
 
   header.off {
@@ -723,26 +732,32 @@ header nav a:focus-visible,
 @media (max-width: 639px) {
   #res {
     height: 100svh;
-    min-height: 580px;
+    min-height: 560px;
     touch-action: pan-y;
   }
 
   .work-canvas {
     width: 225vw;
-    height: 120svh;
+    height: 100%;
+    will-change: auto;
   }
 
   .work-field {
-    inset: 56px 28px;
+    inset: 44px 24px;
   }
 
   .polaroid-slot {
-    width: clamp(138px, 38vw, 172px);
-    min-width: 138px;
+    width: clamp(134px, 37vw, 168px);
+    min-width: 134px;
+  }
+
+  .polaroid-paper {
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.24);
   }
 
   .polaroid-slot.is-active .polaroid-paper {
-    transform: translate(var(--hover-x, 0px), var(--hover-y, 0px)) rotate(0deg) scale(1.55);
+    transform: translate(var(--hover-x, 0px), var(--hover-y, 0px)) rotate(0deg) scale(1.5);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.36);
   }
 }
 
@@ -832,9 +847,7 @@ header nav a:focus-visible,
   aspect-ratio: 1 / 1.185;
   padding: 12px 12px 42px;
   background-color: #f4f1ea;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, #faf8f3 0%, #ede9e0 100%);
+  background-image: linear-gradient(160deg, #faf8f3 0%, #ede9e0 100%);
   box-shadow: 0 22px 45px -16px rgba(0, 0, 0, 0.65);
   color: #1f1e1c;
   opacity: 0;
@@ -874,23 +887,22 @@ header nav a:focus-visible,
   background: #1a1917;
 }
 
-/* Polaroid chemical film-developing effect on scroll reveal */
+/* Polaroid chemical film-developing effect (GPU-friendly for iOS Safari) */
 .svc-photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.12;
-  filter: brightness(1.75) contrast(0.55) saturate(0.15) blur(3px);
+  opacity: 0.14;
+  transform: scale(1.06);
   transition:
-    opacity 0.95s var(--ease-out) calc(var(--svc-delay, 0s) + 0.18s),
-    filter 1.15s var(--ease-out) calc(var(--svc-delay, 0s) + 0.18s),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.85s var(--ease-out) calc(var(--svc-delay, 0s) + 0.15s),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--svc-delay, 0s) + 0.15s);
 }
 
 #case1.is-visible .svc-photo img {
   opacity: 1;
-  filter: brightness(1) contrast(1) saturate(1) blur(0);
+  transform: scale(1);
 }
 
 #case1.is-visible .svc-card:hover .svc-photo img {

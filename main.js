@@ -73,28 +73,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hide navbar on scroll down on mobile (<= 899px), matching reference behavior
-  let lastY = window.scrollY;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!header) return;
-      if (window.innerWidth > 899 || (mobileMenu && mobileMenu.classList.contains("is-open"))) {
-        header.classList.remove("off");
-        return;
-      }
-      const currentY = window.scrollY;
+  // Hide navbar on scroll down on mobile (<= 899px), ignoring iOS overscroll bounce
+  let lastY = Math.max(0, window.scrollY);
+  let scrollTicking = false;
+
+  const updateHeaderOnScroll = () => {
+    scrollTicking = false;
+    if (!header) return;
+    if (window.innerWidth > 899 || (mobileMenu && mobileMenu.classList.contains("is-open"))) {
+      header.classList.remove("off");
+      return;
+    }
+
+    const currentY = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (currentY <= 10 || currentY >= maxScroll - 4) {
+      header.classList.remove("off");
+      lastY = Math.max(0, currentY);
+      return;
+    }
+
+    if (Math.abs(currentY - lastY) > 6) {
       if (currentY > 60 && currentY > lastY) {
         header.classList.add("off");
       } else {
         header.classList.remove("off");
       }
       lastY = currentY;
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(updateHeaderOnScroll);
     },
     { passive: true }
   );
 
-  // Mouse-driven (desktop) & touch-drag (mobile) panning for Polaroid canvas (#res)
+  // Mouse-driven (desktop) & horizontal touch-drag (mobile) panning for Polaroid canvas (#res)
   const resSection = document.getElementById("res");
   const workCanvas = document.getElementById("work-canvas");
   const polaroidSlots = document.querySelectorAll(".polaroid-slot");
@@ -104,16 +123,42 @@ document.addEventListener("DOMContentLoaded", () => {
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
+    let rafId = null;
+    let lastWinWidth = window.innerWidth;
 
     const getBounds = () => ({
       maxX: Math.max(0, workCanvas.offsetWidth - window.innerWidth),
-      maxY: Math.max(0, workCanvas.offsetHeight - window.innerHeight),
+      maxY: Math.max(0, workCanvas.offsetHeight - resSection.offsetHeight),
     });
 
     const clampTarget = () => {
       const { maxX, maxY } = getBounds();
       targetX = Math.min(0, Math.max(-maxX, targetX));
       targetY = Math.min(0, Math.max(-maxY, targetY));
+    };
+
+    const stepCanvas = () => {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+
+      if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+        currentX = targetX;
+        currentY = targetY;
+        workCanvas.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+        rafId = null;
+        return;
+      }
+
+      currentX += dx * 0.14;
+      currentY += dy * 0.14;
+      workCanvas.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+      rafId = requestAnimationFrame(stepCanvas);
+    };
+
+    const kickCanvas = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(stepCanvas);
+      }
     };
 
     const initCenter = () => {
@@ -172,13 +217,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const { maxX, maxY } = getBounds();
       targetX = -(nx * maxX);
       targetY = -(ny * maxY);
+      kickCanvas();
     });
 
-    // Mobile touch-drag pan
+    // Mobile horizontal touch-drag pan (vertical swipe scrolls the page natively without jitter)
     let touchStartX = 0;
     let touchStartY = 0;
     let startTargetX = 0;
-    let startTargetY = 0;
+    let touchAxis = null;
     let isTouchDragging = false;
 
     resSection.addEventListener(
@@ -188,7 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
         startTargetX = targetX;
-        startTargetY = targetY;
+        touchAxis = null;
         isTouchDragging = false;
       },
       { passive: true }
@@ -200,16 +246,19 @@ document.addEventListener("DOMContentLoaded", () => {
         if (window.innerWidth >= 640 || e.touches.length !== 1) return;
         const dx = e.touches[0].clientX - touchStartX;
         const dy = e.touches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+
+        if (!touchAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          touchAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        }
+
+        if (touchAxis === "x") {
+          e.preventDefault();
           isTouchDragging = true;
           clearActiveCards();
+          targetX = startTargetX + dx * 1.25;
+          clampTarget();
+          kickCanvas();
         }
-        if (Math.abs(dx) > Math.abs(dy)) {
-          e.preventDefault();
-        }
-        targetX = startTargetX + dx * 1.25;
-        targetY = startTargetY + dy * 0.85;
-        clampTarget();
       },
       { passive: false }
     );
@@ -235,7 +284,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const willActivate = !slot.classList.contains("is-active");
         clearActiveCards(willActivate ? slot : null);
         if (willActivate) {
-          fitCardInViewport(slot, 1.55);
+          fitCardInViewport(slot, 1.5);
           slot.classList.add("is-active");
         } else {
           slot.classList.remove("is-active");
@@ -251,16 +300,32 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    const animateCanvas = () => {
-      currentX += (targetX - currentX) * 0.1;
-      currentY += (targetY - currentY) * 0.1;
-      workCanvas.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
-      requestAnimationFrame(animateCanvas);
-    };
+    // Only recenter when width actually changes (ignores iOS Safari address-bar height changes)
+    window.addEventListener(
+      "resize",
+      () => {
+        if (window.innerWidth !== lastWinWidth) {
+          lastWinWidth = window.innerWidth;
+          initCenter();
+        }
+      },
+      { passive: true }
+    );
 
-    window.addEventListener("resize", initCenter, { passive: true });
     initCenter();
-    requestAnimationFrame(animateCanvas);
+  }
+
+  // Mobile header contrast (replaces mix-blend-mode on iOS to prevent compositing flicker)
+  if (header && resSection && "IntersectionObserver" in window) {
+    const contrastObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          header.classList.toggle("is-dark-text", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -85% 0px" }
+    );
+    contrastObserver.observe(resSection);
   }
 
   // Switch navbar brand from full name to B/M monogram only on Contacts (#audit)
